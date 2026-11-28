@@ -2,92 +2,139 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ATHLETE | Ryan Pendergast</title>
-<meta name="description" content="ATHLETE: a free, private coaching app that plans running, strength, nutrition and recovery together and adapts each week. Private beta in preparation.">
-<meta name="theme-color" content="#05080f">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATHLETE | Train with purpose</title>
+<meta name="description" content="ATHLETE plans your running, strength, meals and recovery as one week, then reviews what actually happened and adjusts the next. Free, private, invitation-only beta.">
+<meta name="theme-color" content="#07090c">
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  html, body { background: #07090c; color: #eef3f7; }
+  @font-face { font-family: "Barlow Condensed"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/barlow-condensed-700.woff2") format("woff2"); }
   :root {
-    --bg: #05080f;
-    --fg: #dce6f5;
-    --muted: #8492a8;
-    --accent: #3ddc84;
-    --gold: #f5c542;
-    --panel: rgba(11, 17, 29, 0.82);
-    --line: rgba(132, 146, 168, 0.22);
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --bg: #07090c; --ink-2: #0d1218; --panel: #111820; --line: rgba(238, 243, 247, .1); --line-2: rgba(238, 243, 247, .18);
+    --fg: #eef3f7; --fg-2: rgba(238, 243, 247, .72); --fg-3: rgba(238, 243, 247, .52);
+    --ember: #ff6b3d; --ember-ink: #1a0b04; --data: #4f9dff;
+    --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --ease: cubic-bezier(.16, 1, .3, 1);
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--fg);
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
-  body { background-image: radial-gradient(circle at 80% -10%, rgba(61, 220, 132, 0.08), transparent 45%); }
-  a { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  img { max-width: 100%; height: auto; display: block; }
+  html { overflow-x: clip; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; font: 400 1rem/1.6 var(--body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  ::selection { background: rgba(255, 107, 61, .3); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 4px; }
+  img { display: block; max-width: 100%; height: auto; }
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 10; padding: .6rem 1rem; background: var(--ember); color: var(--ember-ink); font-weight: 600; border-radius: 999px; text-decoration: none; }
+  .skip:focus { top: 1rem; }
 
-  .top { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 12px;
-    align-items: center; justify-content: space-between; padding: 14px 16px;
-    background: rgba(5, 8, 15, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .brand { font: 600 1.1rem var(--mono); color: #fff; text-decoration: none; }
-  .brand span { color: var(--accent); }
-  .sitenav { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px;
-    background: rgba(11, 17, 29, 0.6); }
-  .sitenav a { font: 500 0.9rem var(--mono); color: var(--muted); text-decoration: none; border-radius: 999px; padding: 0.4rem 0.9rem; }
-  .sitenav a:hover { color: var(--fg); }
-  .sitenav a[aria-current="page"] { color: var(--bg); background: var(--accent); }
+  /* Portfolio header (same links as the rest of ryanpendergast.com) */
+  .top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between;
+    padding: .8rem clamp(1rem, 4vw, 3rem); background: rgba(7, 9, 12, .78); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-bottom: 1px solid var(--line); }
+  .brand { font: 600 1rem var(--body); color: var(--fg); text-decoration: none; letter-spacing: -.01em; }
+  .brand span { color: var(--fg-3); }
+  .sitenav { display: flex; flex-wrap: wrap; gap: .15rem; }
+  .sitenav a { font-size: .88rem; color: var(--fg-2); text-decoration: none; border-radius: 999px; padding: .4rem .8rem; }
+  .sitenav a:hover { color: var(--fg); background: rgba(238, 243, 247, .06); }
+  .sitenav a[aria-current="page"] { color: var(--fg); background: rgba(238, 243, 247, .1); }
 
-  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 16px 64px; }
-  .kicker { margin: 0 0 0.8rem; font-family: var(--mono); color: var(--accent); font-size: 0.85rem; }
-  h1 { margin: 0; font: 700 clamp(2.6rem, 9vw, 4.6rem)/1 var(--mono); letter-spacing: 0.06em; color: #fff;
-    text-shadow: 0 0 22px rgba(61, 220, 132, 0.35); }
-  .lede { max-width: 62ch; font-size: clamp(1.05rem, 2.4vw, 1.2rem); margin: 1rem 0 1.2rem; }
-  .status { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.6rem; padding: 0; list-style: none; }
-  .status li { font: 600 0.8rem var(--mono); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.8rem; color: var(--fg); }
-  .status li.free { color: var(--bg); background: var(--accent); border-color: var(--accent); }
-  .status li.beta { color: var(--gold); border-color: rgba(245, 197, 66, 0.5); }
+  /* Hero */
+  .hero { position: relative; min-height: calc(100vh - 3.5rem); min-height: calc(100dvh - 3.5rem); display: grid; grid-template-rows: 1fr auto; padding: clamp(2rem, 6vh, 4rem) clamp(1.25rem, 5vw, 4rem) clamp(1.5rem, 4vh, 3rem); isolation: isolate; overflow: hidden; }
+  .route { position: absolute; inset: 0 -10% 0 30%; z-index: -1; width: 80%; height: 100%; opacity: .9; pointer-events: none; }
+  .route .trace { fill: none; stroke: var(--ember); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .route .ghost { fill: none; stroke: rgba(238, 243, 247, .07); stroke-width: 1; }
+  .route .pin { fill: var(--bg); stroke: var(--ember); stroke-width: 2.4; }
+  .route .contour { fill: none; stroke: rgba(79, 157, 255, .09); stroke-width: 1; }
+  .hero-copy { align-self: center; max-width: 64rem; }
+  .badge { display: inline-flex; align-items: center; gap: .6rem; margin: 0 0 1.6rem; padding: .35rem .9rem .35rem .4rem; border: 1px solid var(--line-2); border-radius: 999px; font-size: .84rem; color: var(--fg-2); background: rgba(13, 18, 24, .7); }
+  .badge b { font: 700 .72rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--ember-ink); background: var(--ember); padding: .32rem .55rem; border-radius: 999px; }
+  h1 { margin: 0; font: 700 clamp(3.6rem, 13.5vw, 11.5rem)/.84 var(--display); letter-spacing: -.035em; text-transform: uppercase; }
+  h1 .line { display: block; overflow: hidden; padding-bottom: .04em; }
+  h1 .line > span { display: inline-block; }
+  h1 .muted { color: transparent; -webkit-text-stroke: 1.5px rgba(238, 243, 247, .55); }
+  .lede { max-width: 36rem; text-wrap: pretty; margin: 1.6rem 0 2rem; font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--fg-2); }
+  .cta { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; padding: .7rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: .98rem; text-decoration: none; transition: transform .16s var(--ease), background-color .2s, border-color .2s; }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--ember); color: var(--ember-ink); }
+  .btn-primary:hover { background: #ff8a5f; }
+  .btn-primary .arrow { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--ember-ink); color: var(--ember); transition: transform .2s var(--ease); }
+  .btn-primary:hover .arrow { transform: translateX(2px); }
+  .btn-ghost { border: 1px solid var(--line-2); color: var(--fg); }
+  .btn-ghost:hover { border-color: var(--fg-3); background: rgba(238, 243, 247, .05); }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: clamp(2rem, 6vh, 4rem) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .facts li { padding: 1.1rem 1.25rem 0 0; }
+  .facts strong { display: block; font: 700 clamp(1.6rem, 3vw, 2.3rem)/1 var(--display); letter-spacing: -.01em; }
+  .facts span { color: var(--fg-3); font-size: .9rem; }
 
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 4vw, 36px); margin-bottom: 24px; }
-  .panel h2 { margin: 0 0 0.3rem; font-size: clamp(1.4rem, 3.6vw, 1.9rem); }
-  .shot { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0f1a24; }
-  .shot figcaption { font: 0.75rem var(--mono); color: var(--muted); padding: 0.5rem 0.8rem; border-top: 1px solid var(--line); }
-  .hero-shot { margin-top: 1.6rem; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+  /* Sections */
+  .wrap { width: min(100% - 2.5rem, 78rem); margin: 0 auto; }
+  .label { display: flex; align-items: center; gap: .75rem; margin: 0 0 1rem; font: 700 .78rem/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--fg-3); }
+  .label::before { content: ""; width: 2rem; height: 1px; background: var(--ember); }
+  h2 { margin: 0 0 1rem; font: 700 clamp(2.4rem, 6vw, 4.6rem)/.92 var(--display); letter-spacing: -.025em; text-transform: uppercase; }
+  .intro { padding: clamp(5rem, 14vh, 9rem) 0 clamp(2rem, 6vh, 4rem); }
+  .intro p { max-width: 40rem; color: var(--fg-2); font-size: 1.1rem; }
+  .feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: clamp(3rem, 9vh, 6rem) 0; border-top: 1px solid var(--line); }
+  .feature:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .feature:nth-of-type(even) .copy { order: 2; }
+  .index { font: 700 .9rem/1 var(--display); letter-spacing: .18em; color: var(--ember); margin: 0 0 .9rem; }
+  .feature h3 { margin: 0 0 .9rem; font: 700 clamp(1.9rem, 3.6vw, 2.9rem)/.98 var(--display); letter-spacing: -.015em; text-transform: uppercase; }
+  .feature p { margin: 0 0 1.1rem; color: var(--fg-2); max-width: 32rem; text-wrap: pretty; }
+  .points { margin: 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
+  .points li { position: relative; padding-left: 1.4rem; color: var(--fg-2); font-size: .95rem; }
+  .points li::before { content: ""; position: absolute; left: 0; top: .62em; width: .5rem; height: .5rem; border-radius: 50%; border: 2px solid var(--ember); }
+  .shot { margin: 0; border-radius: 1.1rem; overflow: hidden; border: 1px solid var(--line-2); background: var(--ink-2); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .02) inset; }
+  .shot img { width: 100%; }
+  .shot figcaption { padding: .65rem 1rem; font-size: .8rem; color: var(--fg-3); border-top: 1px solid var(--line); }
+  .route-card { aspect-ratio: 16 / 10; display: grid; place-items: center; background: radial-gradient(60% 70% at 50% 45%, rgba(79, 157, 255, .08), transparent 70%), var(--ink-2); }
+  .route-card svg { width: 88%; height: auto; }
 
-  .feature { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(16px, 3vw, 32px); align-items: center; }
-  .feature + .feature { margin-top: 2.4rem; padding-top: 2.4rem; border-top: 1px solid var(--line); }
-  .feature.flip .copy { order: 2; }
-  .feature h3 { margin: 0 0 0.5rem; font-size: 1.2rem; }
-  .feature .tag { font: 0.75rem var(--mono); color: var(--gold); margin: 0 0 0.3rem; }
-  .feature ul { margin: 0.6rem 0 0; padding-left: 1.1rem; color: var(--muted); }
-  .feature li { margin: 0.25rem 0; }
-  .feature p { margin: 0; color: var(--fg); }
+  /* Phone section */
+  .phones { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: clamp(1rem, 3vw, 2.5rem); align-items: center; padding: clamp(4rem, 10vh, 7rem) 0; border-top: 1px solid var(--line); }
+  .phone { width: min(17rem, 40vw); border-radius: 2.2rem; padding: .55rem; background: #1a2129; border: 1px solid var(--line-2); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .85); }
+  .phone img { border-radius: 1.7rem; }
+  .phone.raised { transform: translateY(-1.5rem); }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 1.2rem; }
-  .card { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: rgba(5, 8, 15, 0.5); }
-  .card h3 { margin: 0 0 0.4rem; font-size: 1.02rem; }
-  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-  .card .stack { margin-top: 0.8rem; font: 0.75rem var(--mono); color: var(--gold); }
-  .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 16px; justify-content: center; }
-  .phones .shot { border-radius: 22px; }
+  /* Principles and closing */
+  .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0 0 clamp(4rem, 10vh, 7rem); margin: 0; list-style: none; }
+  .principles li { padding: 1.4rem; border: 1px solid var(--line); border-radius: 1rem; background: linear-gradient(180deg, rgba(238, 243, 247, .03), transparent); }
+  .principles strong { display: block; font: 700 1.35rem/1.1 var(--display); text-transform: uppercase; letter-spacing: .01em; margin-bottom: .5rem; }
+  .principles span { color: var(--fg-2); font-size: .95rem; }
+  .closing { text-align: center; padding: clamp(5rem, 14vh, 9rem) 0; border-top: 1px solid var(--line); }
+  .closing h2 { font-size: clamp(3rem, 10vw, 8rem); }
+  .closing p { color: var(--fg-2); max-width: 36rem; margin: 0 auto 2rem; }
+  .closing .cta { justify-content: center; }
+  footer { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; padding: 1.5rem clamp(1.25rem, 5vw, 4rem) 2.5rem; color: var(--fg-3); font-size: .85rem; border-top: 1px solid var(--line); }
+  footer a { color: var(--fg-2); }
 
-  .btn { display: inline-block; font: 600 0.9rem var(--mono); text-decoration: none; color: var(--bg); background: var(--accent);
-    border-radius: 999px; padding: 0.6rem 1.3rem; }
-  .btn.ghost { color: var(--fg); background: transparent; border: 1px solid var(--line); }
-  .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .note { font-size: 0.9rem; color: var(--muted); }
-  footer { text-align: center; font: 0.8rem var(--mono); color: var(--muted); }
-
-  @media (max-width: 760px) {
-    .feature, .feature.flip { grid-template-columns: 1fr; }
-    .feature.flip .copy { order: 0; }
+  /* Motion: only when JavaScript runs and motion is welcome. Without it everything is simply visible. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js [data-reveal] { opacity: 0; transform: translateY(28px); }
+    .js h1 .line > span { transform: translateY(105%); }
+    .js .route .trace { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
   }
-  @media (max-width: 480px) {
-    .sitenav a { padding: 0.35rem 0.6rem; font-size: 0.8rem; }
-    .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  @media (max-width: 900px) {
+    .route { inset: auto -30% 0 -10%; width: 140%; height: 60%; top: 40%; opacity: .55; }
+    .facts { grid-template-columns: 1fr; }
+    .facts li { padding: .9rem 0 0; }
+    .feature, .feature:nth-of-type(even) { grid-template-columns: 1fr; }
+    .feature:nth-of-type(even) .copy { order: 0; }
+    .phones { grid-template-columns: 1fr 1fr; }
+    .phones .copy { grid-column: 1 / -1; }
+    .phone { width: 100%; }
+    .principles { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .sitenav a { padding: .35rem .55rem; font-size: .82rem; }
+    .btn { width: 100%; justify-content: center; }
+    .phone.raised { transform: none; }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/">RyanPendergast<span>.com</span></a>
   <nav class="sitenav" aria-label="Site">
@@ -99,179 +146,165 @@
   </nav>
 </header>
 
-<main class="wrap">
-  <section aria-labelledby="title">
-    <p class="kicker">&gt; ./athlete --status</p>
-    <h1 id="title">ATHLETE</h1>
-    <p class="lede">A private coaching app that plans running, strength training, meals and recovery together, then
-      reviews each week and adjusts the next one from what actually happened.</p>
-    <ul class="status" aria-label="Status">
-      <li class="free">Free to use</li>
-      <li class="beta">Private beta in preparation</li>
-      <li>Invitation only</li>
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <!-- Signature: an original route line on a fictional contour map (no real location). -->
+    <svg class="route" viewBox="0 0 800 600" aria-hidden="true" focusable="false">
+      <g class="contours">
+        <path class="contour" d="M80 420c90-70 170-60 250-110s120-150 230-150 170 70 200 120"/>
+        <path class="contour" d="M60 470c110-60 200-40 290-90s140-160 250-150 150 80 190 140"/>
+        <path class="contour" d="M110 380c70-60 140-60 210-100s110-130 200-130 160 60 200 100"/>
+        <path class="contour" d="M150 340c60-40 110-40 170-80s90-100 170-100 130 40 170 80"/>
+      </g>
+      <path class="ghost" d="M150 470 L 205 418 L 252 424 L 296 372 L 312 318 L 366 286 L 398 236 L 452 214 L 470 172 L 538 160 L 572 188 L 628 196 L 664 246 L 652 300 L 676 344 L 640 392 L 586 410 L 548 446 L 478 452 L 432 428 L 372 448 L 318 492 L 246 500 L 196 486 Z"/>
+      <path class="trace" d="M150 470 L 205 418 L 252 424 L 296 372 L 312 318 L 366 286 L 398 236 L 452 214 L 470 172 L 538 160 L 572 188 L 628 196 L 664 246 L 652 300 L 676 344 L 640 392 L 586 410 L 548 446 L 478 452 L 432 428 L 372 448 L 318 492 L 246 500 L 196 486 Z"/>
+      <circle class="pin" cx="150" cy="470" r="7"/>
+    </svg>
+    <div class="hero-copy">
+      <p class="badge" data-hero><b>Beta</b> Free · private · by invitation</p>
+      <h1 id="title"><span class="line"><span>Train with</span></span><span class="line"><span class="muted">purpose.</span></span></h1>
+      <p class="lede" data-hero>ATHLETE plans your running, strength, meals and recovery as one week, then reviews what actually happened and adjusts the next.</p>
+      <div class="cta" data-hero>
+        <a class="btn btn-primary" href="https://athlete.ryanpendergast.com/login">Sign in <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#product">See how it works</a>
+      </div>
+    </div>
+    <ul class="facts" aria-label="At a glance">
+      <li data-hero><strong>One weekly plan</strong><span>Runs, lifts, meals and recovery that know about each other</span></li>
+      <li data-hero><strong>Reasons, not scores</strong><span>Every plan change records its evidence and the rule it followed</span></li>
+      <li data-hero><strong>Your data stays yours</strong><span>No ads or trackers; body scans are read on your device</span></li>
     </ul>
-    <div class="actions">
-      <span class="btn" aria-disabled="true" role="link">Sign-in opens with the beta</span>
-      <a class="btn ghost" href="#features">See how it works</a>
-    </div>
-    <p class="note">Registration is closed while hosting, email and security checks are completed. There is no waiting list or
-      sign-up form yet.</p>
-    <figure class="shot hero-shot">
-      <img src="img/dashboard.webp" width="1200" height="750"
-        alt="ATHLETE dashboard showing today's run, strength session and planned meals, the week strip, recovery assessment, goals and a weekly distance chart">
-      <figcaption>Dashboard with a fictional athlete's 12-week history. No real person's data appears on this page.</figcaption>
-    </figure>
   </section>
 
-  <section class="panel" id="features" aria-labelledby="features-title">
-    <p class="kicker">&gt; cat features.md</p>
-    <h2 id="features-title">One plan, five parts that talk to each other</h2>
-    <p class="note">Most training apps handle one thing. ATHLETE keeps running, lifting, food and recovery in one weekly plan,
-      so a hard long run changes the next day's lifting and the meals that week.</p>
+  <div class="wrap" id="product">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="label">The product</p>
+      <h2 id="intro-title" data-reveal>Eight parts.<br>One training week.</h2>
+      <p data-reveal>Most apps handle one thing. ATHLETE connects them, so a hard long run changes the next day’s lifting and that week’s meals. The screenshots below come from a fictional athlete’s account; no real person’s data appears on this page.</p>
+    </section>
 
-    <div class="feature" style="margin-top:2rem">
-      <div class="copy">
-        <p class="tag">running</p>
-        <h3>Running plans built from recorded training</h3>
-        <p>Weekly mileage starts from what you have actually run, not a guess, and grows in small steps only after
-          consistent, well-recovered weeks.</p>
-        <ul>
-          <li>Easy, long and quality sessions with effort guidance</li>
-          <li>Weeks with missing data count as unknown, never as zero</li>
-          <li>Trends for distance, long runs and pace</li>
-        </ul>
+    <section class="feature" aria-labelledby="f1">
+      <div class="copy" data-reveal>
+        <p class="index">01 / Running coaching</p>
+        <h3 id="f1">A plan built from what you actually ran</h3>
+        <p>Weekly distance starts from your recorded training and grows in small steps only after consistent, well-recovered weeks.</p>
+        <ul class="points"><li>Easy, long and quality sessions with effort guidance</li><li>Weeks with missing data count as unknown, never as zero</li><li>Replan the rest of the week when life gets in the way</li></ul>
       </div>
-      <figure class="shot"><img src="img/running.webp" width="1100" height="814" loading="lazy"
-        alt="Running trends chart comparing recorded and planned weekly distance over 12 weeks, with an unrecorded week shown as a gap"></figure>
-    </div>
+      <figure class="shot" data-reveal data-drift><img src="img/v1-overview.webp" width="1440" height="900" alt="Overview with today's run, strength session and planned meals in a three-lane scoreboard above the week strip" loading="lazy"><figcaption>Overview · fictional athlete</figcaption></figure>
+    </section>
 
-    <div class="feature flip">
-      <div class="copy">
-        <p class="tag">strength</p>
-        <h3>Strength sessions that respect your key runs</h3>
-        <p>Routines fit your equipment and schedule, keep heavy leg work away from long runs and intervals, and suggest load
-          increases only after you have earned them.</p>
-        <ul>
-          <li>85-exercise library with substitutions</li>
-          <li>Estimated strength trends and personal records</li>
-          <li>Muscle-group map of the sets you actually logged</li>
-        </ul>
+    <section class="feature" aria-labelledby="f2">
+      <div class="copy" data-reveal>
+        <p class="index">02 / Strength and physique</p>
+        <h3 id="f2">Lifting that respects your key runs</h3>
+        <p>Routines fit your equipment and schedule, keep heavy leg work away from long runs, and suggest load increases only after you have earned them.</p>
+        <ul class="points"><li>85-exercise library with substitutions</li><li>Large, one-thumb set entry for the gym floor</li><li>Muscle-group map of the sets you actually logged</li></ul>
       </div>
-      <figure class="shot"><img src="img/muscles.webp" width="1100" height="742" loading="lazy"
-        alt="Front and back body outline shaded by weekly sets per muscle group, with the quadriceps selected"></figure>
-    </div>
+      <figure class="shot" data-reveal data-drift><img src="img/v1-strength.webp" width="1440" height="900" alt="Strength and muscles analytics with front and back body maps shaded by the working sets logged over 12 weeks" loading="lazy"><figcaption>Strength and muscles · fictional athlete</figcaption></figure>
+    </section>
 
-    <div class="feature">
-      <div class="copy">
-        <p class="tag">nutrition</p>
-        <h3>Meal plans and grocery lists that follow your training</h3>
-        <p>Seven-day menus scale with each day's training load and are checked against every allergy and exclusion you
-          enter, including phrases such as "tree nut allergy". Then they become a grocery list priced against your budget.</p>
-        <ul>
-          <li>105 original recipes built on USDA FoodData Central nutrients</li>
-          <li>Your own recipes, leftovers and pantry tracking</li>
-          <li>Ingredients with unknown allergen information are treated as unsafe</li>
-        </ul>
+    <section class="feature" aria-labelledby="f3">
+      <div class="copy" data-reveal>
+        <p class="index">03 / Nutrition and groceries</p>
+        <h3 id="f3">Meals that follow your training load</h3>
+        <p>Seven-day menus scale with each day’s training and are checked against every allergy and exclusion you enter, then become a grocery list priced against your budget.</p>
+        <ul class="points"><li>105 original recipes on USDA FoodData Central nutrients</li><li>Ingredients with unknown allergen information are treated as unsafe</li><li>Your own recipes, leftovers and pantry</li></ul>
       </div>
-      <figure class="shot"><img src="img/meals.webp" width="1100" height="742" loading="lazy"
-        alt="Weekly meal planner listing breakfast, lunch, dinner and snacks with estimated calories and protein for an easy run day"></figure>
-    </div>
+      <figure class="shot" data-reveal data-drift><img src="img/v1-nutrition.webp" width="1440" height="900" alt="Weekly meal planner showing each day's planned calories and protein with breakfast, lunch, dinner and snacks" loading="lazy"><figcaption>Meal planner · fictional athlete</figcaption></figure>
+    </section>
 
-    <div class="feature flip">
-      <div class="copy">
-        <p class="tag">recovery</p>
-        <h3>Recovery compared with your own baseline</h3>
-        <p>Sleep, resting heart rate, HRV, fatigue and soreness are compared with your usual range, not someone else's.
-          One odd reading never changes the plan; a sustained shift does.</p>
-        <ul>
-          <li>Clear categories, from "normal training" to "stop and get it checked"</li>
-          <li>Says "insufficient data" instead of inventing a score</li>
-          <li>Pain or illness pauses the affected training</li>
-        </ul>
+    <section class="feature" aria-labelledby="f4">
+      <div class="copy" data-reveal>
+        <p class="index">04 / Connected data</p>
+        <h3 id="f4">Bring the history you already have</h3>
+        <p>Import Garmin FIT, TCX, GPX and CSV files, your Strava account archive and Apple Health exports. Each provider keeps its own permissions, and imports are previewed before anything is saved.</p>
+        <ul class="points"><li>Strava archives reconcile with runs you already have</li><li>Apple Health records retained only by category you choose</li><li>Garmin and Apple Health sync where the account allows it</li></ul>
       </div>
-      <figure class="shot"><img src="img/recovery.webp" width="1100" height="814" loading="lazy"
-        alt="Recovery dashboard with a recovery assessment and sleep and resting heart rate charts shaded with the athlete's personal baseline"></figure>
-    </div>
+      <figure class="shot" data-reveal data-drift><img src="img/v1-integrations.webp" width="1440" height="900" alt="Integrations page with a file import form and cards for Garmin, Strava, Apple Health and Evolt 360" loading="lazy"><figcaption>Integrations · fictional athlete</figcaption></figure>
+    </section>
 
-    <div class="feature">
-      <div class="copy">
-        <p class="tag">adaptive coaching</p>
-        <h3>You pick the priority; it shows its reasoning</h3>
-        <p>Choose what matters this block (marathon endurance, 5K speed, muscle and physique, or a balance) and ATHLETE
-          lays out provisional training blocks to a race date. Every change to your plan records what changed, the evidence
-          behind it and the rule it followed.</p>
-        <ul>
-          <li>Recovery weeks, tapers and post-race recovery built in</li>
-          <li>Goal milestones without made-up "% to goal" numbers</li>
-          <li>Race estimates only from recent official results</li>
-        </ul>
+    <section class="feature" aria-labelledby="f5">
+      <div class="copy" data-reveal>
+        <p class="index">05 / History and records</p>
+        <h3 id="f5">Every distance, every year</h3>
+        <p>Lifetime mileage, peak weeks and all-time personal records across 13 distances from 400 m to the marathon, with official race results kept apart from device-estimated efforts.</p>
+        <ul class="points"><li>Records by year with their progression</li><li>Missing distances say so instead of guessing</li><li>Historical peak fitness kept separate from today’s readiness</li></ul>
       </div>
-      <figure class="shot"><img src="img/coaching.webp" width="1100" height="814" loading="lazy"
-        alt="Coaching page with the recovery assessment, the chosen training priority and a numbered roadmap of training blocks"></figure>
-    </div>
+      <figure class="shot" data-reveal data-drift><img src="img/v1-records.webp" width="1440" height="900" alt="All-time personal records grid with an official 10K race result and a run-log 8K effort, followed by lifetime running totals" loading="lazy"><figcaption>Personal records · fictional athlete</figcaption></figure>
+    </section>
 
-    <div class="feature flip">
-      <div class="copy">
-        <p class="tag">weekly reports</p>
-        <h3>A weekly review, ready on the morning you choose</h3>
-        <p>Each week ATHLETE reviews the week you just finished, proposes the next week's runs, lifts, meals and groceries,
-          and sends a short email with a sign-in link. The email never contains your training or health details.</p>
-        <ul>
-          <li>Plans you have already accepted are never overwritten</li>
-          <li>Evidence references for every major recommendation</li>
-          <li>One-click unsubscribe, and reports stay in the app</li>
-        </ul>
+    <section class="feature" aria-labelledby="f6">
+      <div class="copy" data-reveal>
+        <p class="index">06 / Route Explorer</p>
+        <h3 id="f6">Routes that match the workout</h3>
+        <p>Ask for a loop, an out-and-back or a point-to-point run at a target distance. Candidates follow the real pedestrian network, with elevation, and you can save one, assign it to a workout or export GPX.</p>
+        <ul class="points"><li>Loop lengths corrected toward your target automatically</li><li>Coordinates shared with the routing service only when you allow it</li><li>Saved routes stay in your account</li></ul>
       </div>
-      <figure class="shot"><img src="img/report.webp" width="1100" height="995" loading="lazy"
-        alt="Weekly performance review with an executive summary and running statistics for the week"></figure>
+      <figure class="shot route-card" data-reveal aria-label="Illustration of a loop route over contour lines">
+        <svg viewBox="0 0 400 250" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="rgba(79,157,255,.16)"><path d="M10 200c60-40 110-30 160-70s80-90 150-90 70 30 70 30"/><path d="M10 230c70-40 130-20 190-60s90-100 160-100 40 20 40 20"/><path d="M30 170c50-30 90-30 130-60s70-70 130-70 80 40 80 40"/></g>
+          <path d="M70 200 C 100 150, 140 160, 160 120 S 180 60, 230 55 S 330 50, 345 105 S 320 180, 270 190 S 200 200, 170 185 S 110 215, 70 200" fill="none" stroke="#ff6b3d" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="70" cy="200" r="6" fill="#0d1218" stroke="#ff6b3d" stroke-width="3"/>
+          <g font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" fill="#eef3f7"><text x="250" y="232" font-size="22">8.1 MI</text><text x="320" y="232" font-size="13" fill="rgba(238,243,247,.55)">ON TARGET</text></g>
+        </svg>
+      </figure>
+    </section>
+
+    <section class="feature" aria-labelledby="f7">
+      <div class="copy" data-reveal>
+        <p class="index">07 / Body composition</p>
+        <h3 id="f7">Evolt scans, read on your device</h3>
+        <p>Upload an Evolt 360 PDF, photo or screenshot. It is read in your browser, you review every value with its original unit, and nothing is saved until you confirm.</p>
+        <ul class="points"><li>Trends for weight, muscle, lean mass, body fat, visceral fat and water</li><li>Five-region segmental lean and fat diagram</li><li>Presented as estimates, never as a diagnosis</li></ul>
+      </div>
+      <figure class="shot" data-reveal data-drift><img src="img/v1-body.webp" width="1440" height="900" alt="Body composition dashboard with latest measurement tiles and weight and skeletal muscle charts" loading="lazy"><figcaption>Body composition · fictional athlete</figcaption></figure>
+    </section>
+
+    <section class="feature" aria-labelledby="f8">
+      <div class="copy" data-reveal>
+        <p class="index">08 / Weekly coaching and recovery</p>
+        <h3 id="f8">A weekly review, on the morning you choose</h3>
+        <p>Recovery is compared with your own baseline, so one odd reading never changes the plan; a sustained shift does. Each week ATHLETE reviews what happened and proposes the next.</p>
+        <ul class="points"><li>Says “insufficient data” instead of inventing a score</li><li>Plans you already accepted are never overwritten</li><li>The email holds a sign-in link, never your health details</li></ul>
+      </div>
+      <figure class="shot" data-reveal data-drift><img src="img/v1-coach.webp" width="1440" height="900" alt="Coaching page with a recovery assessment against personal baselines and a numbered roadmap of training blocks" loading="lazy"><figcaption>Coaching · fictional athlete</figcaption></figure>
+    </section>
+
+    <section class="phones" aria-labelledby="phone-title">
+      <div class="copy" data-reveal>
+        <p class="label">On the go</p>
+        <h2 id="phone-title">Built for the run and the gym floor</h2>
+        <p style="color:var(--fg-2);max-width:28rem">Large targets, a five-tab bar, and an installable app that never stores your training data offline.</p>
+      </div>
+      <div class="phone raised" data-reveal><img src="img/v1-mobile-overview.webp" width="390" height="844" alt="ATHLETE overview on a phone with today's scoreboard and the bottom tab bar" loading="lazy"></div>
+      <div class="phone" data-reveal><img src="img/v1-mobile-body.webp" width="390" height="844" alt="Body composition on a phone with measurement tiles" loading="lazy"></div>
+    </section>
+
+    <ul class="principles" aria-label="Principles">
+      <li data-reveal><strong>Honest numbers</strong><span>Missing data stays missing. Estimates are labelled as estimates.</span></li>
+      <li data-reveal><strong>Private by design</strong><span>Row-level isolation per athlete, no third-party trackers, export and delete any time.</span></li>
+      <li data-reveal><strong>Not medical advice</strong><span>General training guidance. Pain or illness pauses the affected training.</span></li>
+    </ul>
+  </div>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="wrap">
+      <h2 id="closing-title" data-reveal>Your next week<br>starts here.</h2>
+      <p data-reveal>ATHLETE is free and in a private beta. Accounts are created from an emailed invitation; there is no public sign-up yet.</p>
+      <div class="cta" data-reveal>
+        <a class="btn btn-primary" href="https://athlete.ryanpendergast.com/login">Sign in <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/#contact">Ask about the beta</a>
+      </div>
     </div>
   </section>
-
-  <section class="panel" aria-labelledby="mobile-title">
-    <p class="kicker">&gt; open --device phone</p>
-    <h2 id="mobile-title">Built for the gym floor and the run</h2>
-    <p class="note">Large buttons, quick set entry that remembers your last set, and a bottom tab bar. It can be installed to
-      a phone's home screen; it does not store your data on the device.</p>
-    <div class="phones" style="margin-top:1.2rem">
-      <figure class="shot"><img src="img/mobile-dashboard.webp" width="390" height="844" loading="lazy"
-        alt="Phone view of today's run, strength session and meals"></figure>
-      <figure class="shot"><img src="img/mobile-strength.webp" width="390" height="844" loading="lazy"
-        alt="Phone view of a strength session with sets, reps and rest"></figure>
-    </div>
-  </section>
-
-  <section class="panel" aria-labelledby="data-title">
-    <p class="kicker">&gt; ls integrations/</p>
-    <h2 id="data-title">Bring your own training data</h2>
-    <div class="grid">
-      <div class="card"><h3>Garmin</h3><p>Import FIT activity files.</p><div class="stack">file import</div></div>
-      <div class="card"><h3>Apple Health</h3><p>Import the Health app export: runs, sleep, resting heart rate, HRV and weight.</p><div class="stack">file import</div></div>
-      <div class="card"><h3>Evolt 360</h3><p>Enter body-composition scans by hand.</p><div class="stack">manual entry</div></div>
-      <div class="card"><h3>Strava</h3><p>Not connected while permitted use is reviewed.</p><div class="stack">disabled</div></div>
-    </div>
-    <p class="note" style="margin-top:1rem">There is no automatic wearable sync yet. Each integration is shown exactly as it works today.</p>
-  </section>
-
-  <section class="panel" aria-labelledby="privacy-title">
-    <p class="kicker">&gt; cat PRIVACY.md</p>
-    <h2 id="privacy-title">Private by design</h2>
-    <div class="grid">
-      <div class="card"><h3>Your data stays yours</h3><p>No ads, no data sales, and no health data sent to AI services. Export everything or delete your account at any time.</p></div>
-      <div class="card"><h3>Isolated per athlete</h3><p>Each athlete's records are separated by database row-level security, with verified email sign-in.</p></div>
-      <div class="card"><h3>Honest about limits</h3><p>General training and nutrition guidance, not medical advice. Wearable and body-scan numbers are estimates, and allergy filtering cannot rule out cross-contact.</p></div>
-    </div>
-  </section>
-
-  <section class="panel" aria-labelledby="built-title">
-    <p class="kicker">&gt; cat stack.txt</p>
-    <h2 id="built-title">How it's built</h2>
-    <p class="note">A Node.js app with server-rendered pages and accessible SVG charts, PostgreSQL with separate database roles
-      and row-level security, deterministic coaching rules with automated tests, and scheduled weekly jobs designed so a
-      retry or restart never sends the same email twice.</p>
-    <div class="card" style="margin-top:1rem"><div class="stack" style="margin:0">Node.js · PostgreSQL (RLS) · Render · Neon · Resend · Playwright</div></div>
-  </section>
-
-  <footer>© 2026 Ryan Pendergast · <a href="/">Back to RyanPendergast.com</a></footer>
 </main>
+
+<footer>
+  <span>© 2026 Ryan Pendergast · ATHLETE is a personal project</span>
+  <span><a href="https://athlete.ryanpendergast.com/legal/privacy">Privacy</a> · <a href="https://athlete.ryanpendergast.com/legal/terms">Terms</a> · <a href="/">Back to RyanPendergast.com</a></span>
+</footer>
+
+<script src="js/motion.js" defer></script>
+<script src="js/landing.js" defer></script>
 </body>
 </html>

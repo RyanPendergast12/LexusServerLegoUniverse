@@ -4,7 +4,9 @@ This repo is the owner's personal website, **ryanpendergast.com**, hosted on Hos
 
 - The main site is the single self-contained file `index.html` (HTML + CSS + vanilla JS).
   The one exception is `athlete/` (approved by the owner on 2026-11-25): a static ATHLETE landing page
-  `athlete/index.html` plus its screenshots in `athlete/img/`, also without frameworks or build steps.
+  `athlete/index.html` plus its screenshots in `athlete/img/` (fictional accounts only), its self-hosted display font in
+  `athlete/fonts/` and two scripts in `athlete/js/`: `motion.js` (Motion 14.14.0, MIT, vendored unmodified) and `landing.js`
+  (progressive enhancement; the page is complete without JavaScript). No frameworks or build steps.
   Keep `index.html` itself self-contained: no frameworks, build steps or external scripts, so the owner can
   upload one file in Hostinger File Manager or paste it into a Website Builder
   "Embed code" element.
