@@ -87,8 +87,6 @@
   .shot { margin: 0; border-radius: 1.1rem; overflow: hidden; border: 1px solid var(--line-2); background: var(--ink-2); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .02) inset; }
   .shot img { width: 100%; }
   .shot figcaption { padding: .65rem 1rem; font-size: .8rem; color: var(--fg-3); border-top: 1px solid var(--line); }
-  .route-card { aspect-ratio: 16 / 10; display: grid; place-items: center; background: radial-gradient(60% 70% at 50% 45%, rgba(79, 157, 255, .08), transparent 70%), var(--ink-2); }
-  .route-card svg { width: 88%; height: auto; }
 
   /* Phone section */
   .phones { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: clamp(1rem, 3vw, 2.5rem); align-items: center; padding: clamp(4rem, 10vh, 7rem) 0; border-top: 1px solid var(--line); }
@@ -206,11 +204,11 @@
     <section class="feature" aria-labelledby="f3">
       <div class="copy" data-reveal>
         <p class="index">03 / Nutrition and groceries</p>
-        <h3 id="f3">Meals that follow your training load</h3>
-        <p>Seven-day menus scale with each day’s training and are checked against every allergy and exclusion you enter, then become a grocery list priced against your budget.</p>
-        <ul class="points"><li>105 original recipes on USDA FoodData Central nutrients</li><li>Ingredients with unknown allergen information are treated as unsafe</li><li>Your own recipes, leftovers and pantry</li></ul>
+        <h3 id="f3">Meals that fit your tastes and training</h3>
+        <p>Plan a week around your training, favorite cuisines and tastes. Choose from nine planning modes, then turn your meals into a grocery list that accounts for what you have on hand.</p>
+        <ul class="points"><li>303 original recipes built with USDA FoodData Central ingredients</li><li>Recipe feedback, ingredient reuse, pantry inventory and leftovers</li><li>Package quantities, estimated basket costs and retailer search links</li></ul>
       </div>
-      <figure class="shot" data-reveal data-drift><img src="img/v1-nutrition.webp" width="1440" height="900" alt="Weekly meal planner showing each day's planned calories and protein with breakfast, lunch, dinner and snacks" loading="lazy"><figcaption>Meal planner · fictional athlete</figcaption></figure>
+      <figure class="shot" data-reveal data-drift><img src="img/v11-recipe.png" width="1440" height="900" alt="Creamy salmon, shrimp and bacon pasta recipe with nutrition and meal planning controls" loading="lazy"><figcaption>Recipe library · fictional athlete</figcaption></figure>
     </section>
 
     <section class="feature" aria-labelledby="f4">
@@ -237,17 +235,10 @@
       <div class="copy" data-reveal>
         <p class="index">06 / Route Explorer</p>
         <h3 id="f6">Routes that match the workout</h3>
-        <p>Ask for a loop, an out-and-back or a point-to-point run at a target distance. Candidates follow the real pedestrian network, with elevation, and you can save one, assign it to a workout or export GPX.</p>
-        <ul class="points"><li>Loop lengths corrected toward your target automatically</li><li>Coordinates shared with the routing service only when you allow it</li><li>Saved routes stay in your account</li></ul>
+        <p>Explore a loop, an out-and-back or a point-to-point run at your target distance. Route Explorer uses park and trail context when available and shows how candidates compare on distance and repeated segments.</p>
+        <ul class="points"><li>Build a route manually with editable waypoints</li><li>Import or export GPX, save a route, or assign it to a workout</li><li>Coordinates shared with the routing service only when you allow it</li></ul>
       </div>
-      <figure class="shot route-card" data-reveal aria-label="Illustration of a loop route over contour lines">
-        <svg viewBox="0 0 400 250" aria-hidden="true" focusable="false">
-          <g fill="none" stroke="rgba(79,157,255,.16)"><path d="M10 200c60-40 110-30 160-70s80-90 150-90 70 30 70 30"/><path d="M10 230c70-40 130-20 190-60s90-100 160-100 40 20 40 20"/><path d="M30 170c50-30 90-30 130-60s70-70 130-70 80 40 80 40"/></g>
-          <path d="M70 200 C 100 150, 140 160, 160 120 S 180 60, 230 55 S 330 50, 345 105 S 320 180, 270 190 S 200 200, 170 185 S 110 215, 70 200" fill="none" stroke="#ff6b3d" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="70" cy="200" r="6" fill="#0d1218" stroke="#ff6b3d" stroke-width="3"/>
-          <g font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" fill="#eef3f7"><text x="250" y="232" font-size="22">8.1 MI</text><text x="320" y="232" font-size="13" fill="rgba(238,243,247,.55)">ON TARGET</text></g>
-        </svg>
-      </figure>
+      <figure class="shot" data-reveal data-drift><img src="img/v11-route-builder.png" width="1440" height="900" alt="Manual route builder with coordinate inputs and route editing controls" loading="lazy"><figcaption>Manual route builder · fictional athlete</figcaption></figure>
     </section>
 
     <section class="feature" aria-labelledby="f7">
@@ -263,11 +254,11 @@
     <section class="feature" aria-labelledby="f8">
       <div class="copy" data-reveal>
         <p class="index">08 / Weekly coaching and recovery</p>
-        <h3 id="f8">A weekly review, on the morning you choose</h3>
-        <p>Recovery is compared with your own baseline, so one odd reading never changes the plan; a sustained shift does. Each week ATHLETE reviews what happened and proposes the next.</p>
-        <ul class="points"><li>Says “insufficient data” instead of inventing a score</li><li>Plans you already accepted are never overwritten</li><li>The email holds a sign-in link, never your health details</li></ul>
+        <h3 id="f8">Recovery that fits the workout</h3>
+        <p>Use the workout companion to review route, fueling and recovery suggestions together. The mobility library offers routines for different needs and lets you track what you complete.</p>
+        <ul class="points"><li>37 mobility exercises and 25 routines</li><li>Weekly reviews compare recovery against your own baseline</li><li>Weekly email links back to the private app</li></ul>
       </div>
-      <figure class="shot" data-reveal data-drift><img src="img/v1-coach.webp" width="1440" height="900" alt="Coaching page with a recovery assessment against personal baselines and a numbered roadmap of training blocks" loading="lazy"><figcaption>Coaching · fictional athlete</figcaption></figure>
+      <figure class="shot" data-reveal data-drift><img src="img/v11-mobility.png" width="1440" height="900" alt="Mobility library with routine filters and suggested sessions" loading="lazy"><figcaption>Mobility library · fictional athlete</figcaption></figure>
     </section>
 
     <section class="phones" aria-labelledby="phone-title">
